@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Briefcase } from 'lucide-react';
+import { Briefcase, ExternalLink, ArrowUpRight } from 'lucide-react';
 
 const experiences = [
   {
@@ -8,16 +8,36 @@ const experiences = [
     roles: ['Designer', 'Video Editor', 'Developer'],
     type: 'Current',
     color: 'primary',
+    link: 'https://www.ampsclub.in',
     description:
-      'Creating visual designs, editing cinematic content, and building digital tools for one of Amrita\'s premier media production teams.',
+      "Creating visual designs, editing cinematic content, and building digital tools for one of Amrita's premier media production teams.",
+  },
+  {
+    org: 'IITBOMBAY-CA-Cyborg-Themed-Landing-Page-Development',
+    roles: ['Web Developer', 'UI/UX Designer'],
+    type: 'Project',
+    color: 'accent',
+    link: 'https://cyborg-landing-page.onrender.com/',
+    description:
+      'Developing a dark, futuristic cyborg-themed landing page for the IIT Bombay Campus Ambassador initiative featuring cyberpunk visuals, dynamic animations, and interactive web components.',
+  },
+  {
+    org: 'AMPS Events',
+    roles: ['Event Coordinator', 'Media Lead', 'Designer'],
+    type: 'Next Experience',
+    color: 'secondary',
+    link: 'https://www.ampsclub.in/events',
+    description:
+      'Managing media coverage, event branding, digital graphics, and promotional content for official Amrita Motion Pictures events and productions.',
   },
   {
     org: 'Vidyut Team',
     roles: ['Designer', 'Video Editor'],
     type: 'Current',
     color: 'secondary',
+    link: '',
     description:
-      'Designing visuals and editing video content for Vidyut, Amrita\'s national-level technical festival.',
+      "Designing visuals and editing video content for Vidyut, Amrita's national-level technical festival.",
   },
 ];
 
@@ -40,28 +60,39 @@ export function Experience() {
           </div>
 
           <div className="space-y-6">
-            {experiences.map((exp, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.15 }}
-                className={`glass-card rounded-2xl p-6 border border-white/5 hover:border-${exp.color}/30 transition-all duration-300 group`}
-              >
+            {experiences.map((exp, i) => {
+              const CardContent = (
                 <div className="flex flex-col sm:flex-row sm:items-start gap-4">
-                  <div className={`w-12 h-12 rounded-xl bg-${exp.color}/10 border border-${exp.color}/20 flex items-center justify-center flex-shrink-0 group-hover:bg-${exp.color}/20 transition-colors`}>
+                  <div
+                    className={`w-12 h-12 rounded-xl bg-${exp.color}/10 border border-${exp.color}/20 flex items-center justify-center flex-shrink-0 group-hover:bg-${exp.color}/20 transition-colors`}
+                  >
                     <Briefcase size={20} className={`text-${exp.color}`} />
                   </div>
 
                   <div className="flex-1">
-                    <div className="flex flex-wrap items-center gap-3 mb-2">
-                      <h3 className="text-xl font-display font-semibold text-white">
-                        {exp.org}
-                      </h3>
-                      <span className={`px-2 py-0.5 rounded-full text-xs font-mono bg-${exp.color}/10 text-${exp.color} border border-${exp.color}/20`}>
-                        {exp.type}
-                      </span>
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <h3 className="text-xl font-display font-semibold text-white group-hover:text-primary transition-colors flex items-center gap-2">
+                          {exp.org}
+                          {exp.link && (
+                            <ExternalLink
+                              size={16}
+                              className="text-primary opacity-80 group-hover:opacity-100 transition-opacity shrink-0"
+                            />
+                          )}
+                        </h3>
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-xs font-mono bg-${exp.color}/10 text-${exp.color} border border-${exp.color}/20`}
+                        >
+                          {exp.type}
+                        </span>
+                      </div>
+
+                      {exp.link && (
+                        <span className="text-xs font-mono text-primary/80 group-hover:text-primary flex items-center gap-1 transition-colors">
+                          Visit <ArrowUpRight size={14} />
+                        </span>
+                      )}
                     </div>
 
                     <div className="flex flex-wrap gap-2 mb-3">
@@ -80,11 +111,39 @@ export function Experience() {
                     </p>
                   </div>
                 </div>
-              </motion.div>
-            ))}
+              );
+
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.15 }}
+                >
+                  {exp.link ? (
+                    <a
+                      href={exp.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={`block glass-card rounded-2xl p-6 border border-white/5 hover:border-${exp.color}/40 transition-all duration-300 group cursor-pointer hover:-translate-y-0.5`}
+                    >
+                      {CardContent}
+                    </a>
+                  ) : (
+                    <div
+                      className={`glass-card rounded-2xl p-6 border border-white/5 hover:border-${exp.color}/30 transition-all duration-300 group`}
+                    >
+                      {CardContent}
+                    </div>
+                  )}
+                </motion.div>
+              );
+            })}
           </div>
         </motion.div>
       </div>
     </section>
   );
 }
+

@@ -1,8 +1,18 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Terminal } from 'lucide-react';
+import { ExternalLink, Terminal, Github } from 'lucide-react';
 
 const projects = [
+  {
+    title: "IIT Bombay CA Cyborg Landing Page",
+    tag: "Web Development",
+    context: "IIT Bombay Campus Ambassador Program",
+    description: "Developed a dark, futuristic cyborg-themed landing page for the IIT Bombay Campus Ambassador initiative featuring immersive cyberpunk visuals, interactive UI elements, and sleek responsive design.",
+    stack: ["JavaScript", "HTML5", "CSS3", "Vite"],
+    link: "https://cyborg-landing-page.onrender.com/",
+    github: "https://github.com/devBitt/IITBOMBAY-CA-Cyborg-Themed-Landing-Page-Development",
+    featured: true
+  },
   {
     title: "SolarSentinel",
     tag: "Physics + ML",
@@ -91,16 +101,28 @@ export function Projects() {
                     ))}
                   </div>
                   
-                  {project.link && (
-                    <a 
-                      href={project.link} 
-                      target="_blank" 
-                      rel="noreferrer"
-                      className="flex items-center gap-2 text-sm font-medium text-primary hover:text-white transition-colors shrink-0"
-                    >
-                      View Live <ExternalLink size={14} />
-                    </a>
-                  )}
+                  <div className="flex items-center gap-4 shrink-0">
+                    {project.github && (
+                      <a 
+                        href={project.github} 
+                        target="_blank" 
+                        rel="noreferrer"
+                        className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-white transition-colors"
+                      >
+                        <Github size={14} /> Repository
+                      </a>
+                    )}
+                    {project.link && (
+                      <a 
+                        href={project.link} 
+                        target="_blank" 
+                        rel="noreferrer"
+                        className="flex items-center gap-1.5 text-sm font-medium text-primary hover:text-white transition-colors"
+                      >
+                        View Live <ExternalLink size={14} />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </motion.div>
             ))}

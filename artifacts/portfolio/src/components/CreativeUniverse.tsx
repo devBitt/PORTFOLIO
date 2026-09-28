@@ -1,14 +1,47 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Play, Sparkles, Image as ImageIcon } from 'lucide-react';
+import { Play, Sparkles, Image as ImageIcon, Layout, ExternalLink, ArrowUpRight } from 'lucide-react';
 
 const tabs = [
+  { id: 'webdev', label: 'UI/UX & Web Dev', icon: Layout },
   { id: 'video', label: 'Video Editing', icon: Play },
   { id: 'design', label: 'Graphic Design', icon: ImageIcon },
   { id: 'character', label: 'Character Design', icon: Sparkles },
 ];
 
 const content = {
+  webdev: [
+    {
+      title: "Amrita Motion Pictures",
+      type: "UI/UX & Web Platform",
+      status: "Live Site 🚀",
+      highlight: true,
+      link: "https://www.ampsclub.in",
+      description: "Creating visual designs, editing cinematic content, and building digital tools & web interfaces for one of Amrita's premier media production teams.",
+      tools: "React, TypeScript, Tailwind CSS, Framer Motion",
+      tags: ["UI/UX Design", "Web Development", "Digital Tools"]
+    },
+    {
+      title: "IITBOMBAY-CA-Cyborg-Themed-Landing-Page-Development",
+      type: "Cyberpunk Web Experience",
+      status: "Live Project ⚡",
+      highlight: true,
+      link: "https://cyborg-landing-page.onrender.com/",
+      description: "Developed a dark, futuristic cyborg-themed landing page for the IIT Bombay Campus Ambassador initiative featuring cyberpunk visuals, dynamic animations, and interactive web components.",
+      tools: "JavaScript, HTML5, CSS3, Vite",
+      tags: ["UI/UX", "Cyberpunk Visuals", "Frontend"]
+    },
+    {
+      title: "AMPS Events",
+      type: "Event Experience Portal",
+      status: "Live Portal 🌐",
+      highlight: false,
+      link: "https://www.ampsclub.in/events",
+      description: "Managing media coverage, event branding, digital graphics, and promotional web experience for official Amrita Motion Pictures events and productions.",
+      tools: "Web Design, Media Platforms, Event Systems",
+      tags: ["UI/UX", "Events", "Media Coverage"]
+    }
+  ],
   video: [
     {
       title: "ARM Cinematic Edit",
@@ -75,7 +108,7 @@ const content = {
 };
 
 export function CreativeUniverse() {
-  const [activeTab, setActiveTab] = useState('video');
+  const [activeTab, setActiveTab] = useState('webdev');
 
   return (
     <section id="creative" className="py-24 relative z-10">
@@ -94,11 +127,11 @@ export function CreativeUniverse() {
                 </h2>
               </div>
               <p className="text-muted-foreground font-light text-lg">
-                Where art meets physics — design, motion, and storytelling
+                Where art meets physics — design, motion, and web engineering
               </p>
             </div>
             
-            <div className="flex gap-2 bg-white/5 p-1 rounded-lg backdrop-blur-sm self-start">
+            <div className="flex flex-wrap gap-2 bg-white/5 p-1 rounded-lg backdrop-blur-sm self-start">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
@@ -185,8 +218,8 @@ export function CreativeUniverse() {
                   const accentColor = isGold ? 'text-accent' : 'text-secondary';
                   const bgGlow = isGold ? 'bg-accent/10 text-accent border border-accent/20' : 'bg-white/5 text-muted-foreground';
 
-                  return (
-                    <div key={index} className={`glass-card p-8 rounded-2xl flex flex-col h-full ${cardClass}`}>
+                  const CardInner = (
+                    <>
                       {item.iconMode && (
                         <div className={`h-32 mb-6 rounded-lg bg-black/40 border border-white/5 flex items-center justify-center font-display text-2xl font-bold tracking-widest ${accentColor} opacity-50`}>
                           {item.iconMode}
@@ -202,7 +235,12 @@ export function CreativeUniverse() {
                             </span>
                           )}
                         </div>
-                        <h3 className="text-xl font-display font-bold text-white">{item.title}</h3>
+                        <h3 className="text-xl font-display font-bold text-white group-hover:text-primary transition-colors flex items-center gap-2">
+                          {item.title}
+                          {item.link && (
+                            <ExternalLink size={16} className="text-primary opacity-80 group-hover:opacity-100 transition-opacity shrink-0" />
+                          )}
+                        </h3>
                       </div>
                       
                       <p className="text-sm text-muted-foreground font-light leading-relaxed mb-6 flex-grow">
@@ -215,16 +253,43 @@ export function CreativeUniverse() {
                             <span className="text-white/40">Tools:</span> {item.tools}
                           </div>
                         )}
-                        {item.tags && (
-                          <div className="flex flex-wrap gap-2">
-                            {item.tags.map((tag: string, i: number) => (
-                              <span key={i} className="text-xs bg-white/5 px-2 py-1 rounded text-white/70">
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                        )}
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          {item.tags && (
+                            <div className="flex flex-wrap gap-2">
+                              {item.tags.map((tag: string, i: number) => (
+                                <span key={i} className="text-xs bg-white/5 px-2 py-1 rounded text-white/70">
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                          {item.link && (
+                            <span className="text-xs font-mono text-primary flex items-center gap-1 group-hover:translate-x-0.5 transition-transform ml-auto">
+                              Visit <ArrowUpRight size={14} />
+                            </span>
+                          )}
+                        </div>
                       </div>
+                    </>
+                  );
+
+                  if (item.link) {
+                    return (
+                      <a
+                        key={index}
+                        href={item.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={`block glass-card p-8 rounded-2xl flex flex-col h-full group cursor-pointer hover:-translate-y-1 transition-all duration-300 ${cardClass}`}
+                      >
+                        {CardInner}
+                      </a>
+                    );
+                  }
+
+                  return (
+                    <div key={index} className={`glass-card p-8 rounded-2xl flex flex-col h-full ${cardClass}`}>
+                      {CardInner}
                     </div>
                   );
                 })}
@@ -240,3 +305,4 @@ export function CreativeUniverse() {
     </section>
   );
 }
+
