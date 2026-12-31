@@ -6,7 +6,6 @@ import { Experience } from './components/Experience';
 import { Projects } from './components/Projects';
 import { CreativeUniverse } from './components/CreativeUniverse';
 import { Skills } from './components/Skills';
-import { Research } from './components/Research';
 import { Certifications } from './components/Certifications';
 import { Blog } from './components/Blog';
 import { Contact } from './components/Contact';
@@ -53,7 +52,6 @@ function PortfolioApp() {
         <Projects />
         <CreativeUniverse />
         <Skills />
-        <Research />
         <Certifications />
         <Blog />
         <Contact />

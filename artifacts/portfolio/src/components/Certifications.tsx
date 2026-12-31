@@ -48,7 +48,7 @@ export function Certifications() {
         >
           <div className="flex items-center gap-4 mb-12">
             <h2 className="text-3xl md:text-5xl font-display font-bold text-white">
-              07. <span className="text-muted-foreground font-light">Achievements & Certifications</span>
+              06. <span className="text-muted-foreground font-light">Achievements & Certifications</span>
             </h2>
             <div className="h-[1px] bg-white/10 flex-grow"></div>
           </div>
