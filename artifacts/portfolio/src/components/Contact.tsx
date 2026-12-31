@@ -49,15 +49,6 @@ export function Contact() {
                 </div>
 
                 <div className="glass-card p-6 rounded-xl flex items-start gap-4 hover:border-primary/30 transition-colors">
-                  <div className="mt-1 font-mono text-xs text-primary w-12">PHN</div>
-                  <div>
-                    <span className="text-white font-medium block">
-                      +91 7736692447
-                    </span>
-                  </div>
-                </div>
-
-                <div className="glass-card p-6 rounded-xl flex items-start gap-4 hover:border-primary/30 transition-colors">
                   <div className="mt-1 font-mono text-xs text-primary w-12">SCL</div>
                   <div className="flex flex-wrap gap-4">
                     <a href="https://www.linkedin.com/in/adithyan-s-1747a8290/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn" className="text-muted-foreground hover:text-primary transition-colors">

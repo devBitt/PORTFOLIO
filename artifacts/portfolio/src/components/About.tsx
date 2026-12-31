@@ -109,7 +109,6 @@ export function About() {
                   <a href="mailto:adithyanpikachu@gmail.com" className="block text-muted-foreground hover:text-primary transition-colors">
                     adithyanpikachu@gmail.com
                   </a>
-                  <p className="text-muted-foreground">+91 7736692447</p>
                 </div>
               </div>
             </div>
