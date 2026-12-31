@@ -4,17 +4,23 @@ import { motion } from 'framer-motion';
 const skillCategories = [
   {
     title: "Programming & Tools",
-    skills: ["Python", "MATLAB", "NumPy", "SciPy", "Pandas", "Matplotlib", "Jupyter Notebook", "Git", "GitHub", "Linux", "Scikit-learn"],
+    skills: ["Python", "MATLAB", "NumPy", "SciPy", "Pandas", "Matplotlib", "Scikit-learn", "Jupyter", "Git", "GitHub", "Linux"],
+    color: "primary"
+  },
+  {
+    title: "Semiconductor / TCAD",
+    subtitle: "ISWDP Cohort 9 — Samsung Semiconductor India Research, IISc, Synopsys",
+    skills: ["Sentaurus Device Editor", "Sentaurus Device", "Sentaurus Workbench", "Sentaurus Visual", "Script Editor"],
     color: "primary"
   },
   {
     title: "Scientific Computing",
-    skills: ["Numerical Methods", "ODE/PDE Solvers", "Computational Modelling", "Scientific Visualization", "Data Analysis"],
+    skills: ["Numerical Methods", "Differential Equation Solvers", "Computational Modelling", "Scientific Visualization", "Data Analysis"],
     color: "primary"
   },
   {
     title: "Physics & Mathematics",
-    skills: ["Quantum Physics", "Special Relativity", "Electromagnetism", "General Relativity", "QFT", "Linear Algebra", "Multivariable Calculus", "Probability & Statistics"],
+    skills: ["Electromagnetism", "Quantum Physics", "Special Relativity", "Optics", "General Relativity", "QFT", "Linear Algebra", "PDEs", "Multivariable Calculus", "Statistics"],
     color: "white"
   },
   {
@@ -23,9 +29,9 @@ const skillCategories = [
     color: "secondary"
   },
   {
-    title: "Video Editing",
-    subtitle: "Editor for KILLUA GAMING",
-    skills: ["After Effects", "DaVinci Resolve", "CapCut"],
+    title: "Video Editing & Media",
+    subtitle: "College Event Edits • Editor for KILLUA GAMING • TheBloop (AI YouTube)",
+    skills: ["After Effects", "DaVinci Resolve", "CapCut", "AI Content Workflows"],
     color: "secondary"
   }
 ];
@@ -57,7 +63,7 @@ export function Skills() {
         >
           <div className="flex items-center gap-4 mb-12">
             <h2 className="text-3xl md:text-5xl font-display font-bold text-white">
-              04. <span className="text-muted-foreground font-light">Skills</span>
+              05. <span className="text-muted-foreground font-light">Skills</span>
             </h2>
             <div className="h-[1px] bg-white/10 flex-grow"></div>
           </div>

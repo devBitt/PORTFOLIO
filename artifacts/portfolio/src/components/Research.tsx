@@ -34,7 +34,7 @@ export function Research() {
         >
           <div className="flex items-center gap-4 mb-12 text-center md:text-left justify-center md:justify-start">
             <h2 className="text-3xl md:text-5xl font-display font-bold text-white">
-              05. <span className="text-primary glow-text-cyan font-light">Theory</span>
+              06. <span className="text-primary glow-text-cyan font-light">Theory</span>
             </h2>
           </div>
 

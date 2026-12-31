@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 const titles = [
   "Physicist",
   "Scientific Programmer",
+  "Semiconductor TCAD Trainee",
   "Graphic Designer",
   "Video Editor",
   "Quantum Gravity Enthusiast",

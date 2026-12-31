@@ -4,9 +4,18 @@ import { ExternalLink, Terminal, Github } from 'lucide-react';
 
 const projects = [
   {
+    title: "SolarSentinel: Solar Flare Detection & Forecasting | Prototype",
+    tag: "Physics + ML",
+    context: "ISRO Bharatiya Antariksh Hackathon, 2026",
+    description: "Built an AI-assisted prototype using Aditya-L1 SoLEXS (soft X-ray) and HEL1OS (hard X-ray) data to detect solar flares. Explored 15-minute-ahead M/X-class flare forecasting with ARIMA, flux-derivative, and spectral features.",
+    stack: ["Python", "NumPy", "Pandas", "ARIMA", "3D Web Dashboard"],
+    link: "https://solar-sentinel-solar-sentinel.vercel.app",
+    featured: true
+  },
+  {
     title: "IIT Bombay CA Cyborg Landing Page",
     tag: "Web Development",
-    context: "IIT Bombay Campus Ambassador Program",
+    context: "Techfest, IIT Bombay — Campus Ambassador Program",
     description: "Developed a dark, futuristic cyborg-themed landing page for the IIT Bombay Campus Ambassador initiative featuring immersive cyberpunk visuals, interactive UI elements, and sleek responsive design.",
     stack: ["JavaScript", "HTML5", "CSS3", "Vite"],
     link: "https://cyborg-landing-page.onrender.com/",
@@ -14,35 +23,26 @@ const projects = [
     featured: true
   },
   {
-    title: "SolarSentinel",
-    tag: "Physics + ML",
-    context: "Bharatiya Antariksh Hackathon (ISRO), 2026",
-    description: "Real-time solar flare detection & 15-min-ahead forecasting. Fused Aditya-L1 SoLEXS + HEL1OS telemetry with spectral hardness ratio detection. Ensemble model: ARIMA + flux-derivative + spectral-variance features.",
-    stack: ["Python", "NumPy", "Pandas", "3D Web Dashboard"],
-    link: "https://solar-sentinel-solar-sentinel.vercel.app",
-    featured: true
-  },
-  {
     title: "Relativity Simulation & Spacetime Visualization",
     tag: "Theoretical + Computational",
-    context: "Independent Study",
-    description: "Python simulations of Lorentz transforms, spacetime diagrams, relativistic worldlines. Visualized time dilation, length contraction, simultaneity.",
+    context: "Independent",
+    description: "Simulated Lorentz transformations, spacetime diagrams, and relativistic worldlines in Python. Visualized time dilation, length contraction, simultaneity, and light-cone causal structure.",
     stack: ["Python", "NumPy", "Matplotlib"],
     featured: false
   },
   {
     title: "Satellite Data Analysis for Air Pollution",
     tag: "Environmental Physics",
-    context: "Bharatiya Antariksha Hackathon",
-    description: "Spatio-temporal pollution trend analysis using satellite datasets.",
+    context: "Bharatiya Antariksh Hackathon, 2026",
+    description: "Built Python pipelines to analyze spatio-temporal pollution trends from satellite and environmental datasets.",
     stack: ["Python", "Pandas", "NumPy", "Matplotlib"],
     featured: false
   },
   {
     title: "Transaction Pattern Analysis for Fraud Detection",
     tag: "Data Science",
-    context: "RBI Hackathon",
-    description: "Anomaly detection, feature engineering, statistical analysis.",
+    context: "RBI Hackathon, 2026",
+    description: "Explored anomaly detection with Scikit-learn, feature engineering, and statistical analysis of transactions.",
     stack: ["Python", "Scikit-learn"],
     featured: false
   }
@@ -60,7 +60,7 @@ export function Projects() {
         >
           <div className="flex items-center gap-4 mb-12">
             <h2 className="text-3xl md:text-5xl font-display font-bold text-white">
-              02. <span className="text-muted-foreground font-light">Projects</span>
+              03. <span className="text-muted-foreground font-light">Projects</span>
             </h2>
             <div className="h-[1px] bg-white/10 flex-grow"></div>
           </div>

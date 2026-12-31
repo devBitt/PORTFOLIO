@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { SiGithub, SiHackerrank } from 'react-icons/si';
+import { SiGithub, SiHackerrank, SiKaggle, SiYoutube } from 'react-icons/si';
 import { FaLinkedin } from 'react-icons/fa';
 
 export function Contact() {
@@ -59,15 +59,21 @@ export function Contact() {
 
                 <div className="glass-card p-6 rounded-xl flex items-start gap-4 hover:border-primary/30 transition-colors">
                   <div className="mt-1 font-mono text-xs text-primary w-12">SCL</div>
-                  <div className="flex gap-4">
-                    <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+                  <div className="flex flex-wrap gap-4">
+                    <a href="https://www.linkedin.com/in/adithyan-s-1747a8290/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn" className="text-muted-foreground hover:text-primary transition-colors">
                       <FaLinkedin size={24} />
                     </a>
-                    <a href="https://github.com" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+                    <a href="https://github.com/devBitt/" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub" className="text-muted-foreground hover:text-primary transition-colors">
                       <SiGithub size={24} />
                     </a>
-                    <a href="https://hackerrank.com" target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+                    <a href="https://www.hackerrank.com/profile/adithyanscodes" target="_blank" rel="noreferrer" aria-label="HackerRank" title="HackerRank" className="text-muted-foreground hover:text-primary transition-colors">
                       <SiHackerrank size={24} />
+                    </a>
+                    <a href="https://www.kaggle.com/aditynns" target="_blank" rel="noreferrer" aria-label="Kaggle" title="Kaggle" className="text-muted-foreground hover:text-primary transition-colors">
+                      <SiKaggle size={24} />
+                    </a>
+                    <a href="https://www.youtube.com/@HeyBloopp" target="_blank" rel="noreferrer" aria-label="YouTube - TheBloop" title="YouTube (@HeyBloopp)" className="text-muted-foreground hover:text-primary transition-colors">
+                      <SiYoutube size={24} />
                     </a>
                   </div>
                 </div>

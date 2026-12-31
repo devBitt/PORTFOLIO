@@ -1,31 +1,104 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Briefcase, ExternalLink, ArrowUpRight } from 'lucide-react';
+import { Briefcase, ExternalLink, ArrowUpRight, Cpu, Award } from 'lucide-react';
 
-const experiences = [
+type ColorKey = 'primary' | 'secondary' | 'accent';
+
+const colorStyles: Record<
+  ColorKey,
+  {
+    iconBox: string;
+    icon: string;
+    badge: string;
+    cardHover: string;
+    cardHoverStatic: string;
+  }
+> = {
+  primary: {
+    iconBox: 'bg-primary/10 border-primary/20 group-hover:bg-primary/20',
+    icon: 'text-primary',
+    badge: 'bg-primary/10 text-primary border-primary/20',
+    cardHover: 'hover:border-primary/40',
+    cardHoverStatic: 'hover:border-primary/30',
+  },
+  secondary: {
+    iconBox: 'bg-secondary/10 border-secondary/20 group-hover:bg-secondary/20',
+    icon: 'text-secondary',
+    badge: 'bg-secondary/10 text-secondary border-secondary/20',
+    cardHover: 'hover:border-secondary/40',
+    cardHoverStatic: 'hover:border-secondary/30',
+  },
+  accent: {
+    iconBox: 'bg-accent/10 border-accent/20 group-hover:bg-accent/20',
+    icon: 'text-accent',
+    badge: 'bg-accent/10 text-accent border-accent/20',
+    cardHover: 'hover:border-accent/40',
+    cardHoverStatic: 'hover:border-accent/30',
+  },
+};
+
+interface ExperienceItem {
+  org: string;
+  roles: string[];
+  type: string;
+  color: ColorKey;
+  icon: 'briefcase' | 'cpu' | 'award';
+  link: string;
+  description: string;
+  highlights?: string[];
+}
+
+const experiences: ExperienceItem[] = [
+  {
+    org: 'India Semiconductor Workforce Development Program (ISWDP), Cohort 9',
+    roles: ['Samsung Semiconductor India Research', 'IISc', 'Synopsys'],
+    type: 'Nov 2026 – Present',
+    color: 'primary',
+    icon: 'cpu',
+    link: '',
+    description:
+      'Hands-on semiconductor device simulation training using Sentaurus TCAD tools, studying meshing strategies, physical models, model parameters, and real-time device analysis.',
+    highlights: [
+      'Completed Level 1 (95%): semiconductor device technology, basic 2D device creation, diode and MOSFET simulation.',
+      'Completed Level 2 with hands-on training (82%): script-based device structures and advanced device simulation.',
+    ],
+  },
+  {
+    org: 'ICPC Asia West Amritapuri Regional 2026',
+    roles: ['Ambassador'],
+    type: 'Leadership • 2026',
+    color: 'accent',
+    icon: 'award',
+    link: '',
+    description:
+      'Serving as Ambassador for the ICPC Asia West Amritapuri Regional 2026, representing the programming contest community.',
+  },
+  {
+    org: 'Techfest, IIT Bombay',
+    roles: ['College Ambassador', 'Web Developer', 'UI/UX Designer'],
+    type: 'Leadership • 2026',
+    color: 'accent',
+    icon: 'award',
+    link: 'https://cyborg-landing-page.onrender.com/',
+    description:
+      'College Ambassador for Techfest, IIT Bombay (2026). Built a dark, futuristic cyborg-themed landing page for the Campus Ambassador initiative featuring cyberpunk visuals, dynamic animations, and interactive web components.',
+  },
   {
     org: 'Amrita Motion Pictures',
     roles: ['Designer', 'Video Editor', 'Developer'],
     type: 'Current',
     color: 'primary',
+    icon: 'briefcase',
     link: 'https://www.ampsclub.in',
     description:
       "Creating visual designs, editing cinematic content, and building digital tools for one of Amrita's premier media production teams.",
-  },
-  {
-    org: 'IITBOMBAY-CA-Cyborg-Themed-Landing-Page-Development',
-    roles: ['Web Developer', 'UI/UX Designer'],
-    type: 'Project',
-    color: 'accent',
-    link: 'https://cyborg-landing-page.onrender.com/',
-    description:
-      'Developing a dark, futuristic cyborg-themed landing page for the IIT Bombay Campus Ambassador initiative featuring cyberpunk visuals, dynamic animations, and interactive web components.',
   },
   {
     org: 'AMPS Events',
     roles: ['Event Coordinator', 'Media Lead', 'Designer'],
     type: 'Next Experience',
     color: 'secondary',
+    icon: 'briefcase',
     link: 'https://www.ampsclub.in/events',
     description:
       'Managing media coverage, event branding, digital graphics, and promotional content for official Amrita Motion Pictures events and productions.',
@@ -35,11 +108,18 @@ const experiences = [
     roles: ['Designer', 'Video Editor'],
     type: 'Current',
     color: 'secondary',
+    icon: 'briefcase',
     link: '',
     description:
       "Designing visuals and editing video content for Vidyut, Amrita's national-level technical festival.",
   },
 ];
+
+const iconMap = {
+  briefcase: Briefcase,
+  cpu: Cpu,
+  award: Award,
+};
 
 export function Experience() {
   return (
@@ -54,19 +134,22 @@ export function Experience() {
         >
           <div className="flex items-center gap-4 mb-12">
             <h2 className="text-3xl md:text-5xl font-display font-bold text-white">
-              02. <span className="text-muted-foreground font-light">Experience</span>
+              02. <span className="text-muted-foreground font-light">Experience & Training</span>
             </h2>
             <div className="h-[1px] bg-white/10 flex-grow"></div>
           </div>
 
           <div className="space-y-6">
             {experiences.map((exp, i) => {
+              const styles = colorStyles[exp.color];
+              const Icon = iconMap[exp.icon];
+
               const CardContent = (
                 <div className="flex flex-col sm:flex-row sm:items-start gap-4">
                   <div
-                    className={`w-12 h-12 rounded-xl bg-${exp.color}/10 border border-${exp.color}/20 flex items-center justify-center flex-shrink-0 group-hover:bg-${exp.color}/20 transition-colors`}
+                    className={`w-12 h-12 rounded-xl border flex items-center justify-center flex-shrink-0 transition-colors ${styles.iconBox}`}
                   >
-                    <Briefcase size={20} className={`text-${exp.color}`} />
+                    <Icon size={20} className={styles.icon} />
                   </div>
 
                   <div className="flex-1">
@@ -82,7 +165,7 @@ export function Experience() {
                           )}
                         </h3>
                         <span
-                          className={`px-2 py-0.5 rounded-full text-xs font-mono bg-${exp.color}/10 text-${exp.color} border border-${exp.color}/20`}
+                          className={`px-2 py-0.5 rounded-full text-xs font-mono border ${styles.badge}`}
                         >
                           {exp.type}
                         </span>
@@ -99,7 +182,7 @@ export function Experience() {
                       {exp.roles.map((role, j) => (
                         <span
                           key={j}
-                          className={`px-3 py-1 rounded-full text-xs font-medium bg-${exp.color}/10 text-${exp.color} border border-${exp.color}/20`}
+                          className={`px-3 py-1 rounded-full text-xs font-medium border ${styles.badge}`}
                         >
                           {role}
                         </span>
@@ -109,6 +192,14 @@ export function Experience() {
                     <p className="text-muted-foreground text-sm leading-relaxed">
                       {exp.description}
                     </p>
+
+                    {exp.highlights && (
+                      <ul className="mt-3 space-y-1.5 text-sm text-white/80 list-disc list-inside">
+                        {exp.highlights.map((item, k) => (
+                          <li key={k}>{item}</li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 </div>
               );
@@ -119,20 +210,20 @@ export function Experience() {
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.15 }}
+                  transition={{ duration: 0.5, delay: i * 0.1 }}
                 >
                   {exp.link ? (
                     <a
                       href={exp.link}
                       target="_blank"
                       rel="noreferrer"
-                      className={`block glass-card rounded-2xl p-6 border border-white/5 hover:border-${exp.color}/40 transition-all duration-300 group cursor-pointer hover:-translate-y-0.5`}
+                      className={`block glass-card rounded-2xl p-6 border border-white/5 transition-all duration-300 group cursor-pointer hover:-translate-y-0.5 ${styles.cardHover}`}
                     >
                       {CardContent}
                     </a>
                   ) : (
                     <div
-                      className={`glass-card rounded-2xl p-6 border border-white/5 hover:border-${exp.color}/30 transition-all duration-300 group`}
+                      className={`glass-card rounded-2xl p-6 border border-white/5 transition-all duration-300 group ${styles.cardHoverStatic}`}
                     >
                       {CardContent}
                     </div>

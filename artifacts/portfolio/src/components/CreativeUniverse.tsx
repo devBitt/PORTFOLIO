@@ -44,6 +44,24 @@ const content = {
   ],
   video: [
     {
+      title: "College Event Edit",
+      type: "Event Video Editing",
+      status: "Featured Reel 🎬",
+      highlight: true,
+      link: "https://www.instagram.com/reel/DhieKvDSyVz/?evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+      description: "Edited highlight reel capturing the energy, pacing, and key moments of a college event.",
+      tags: ["College Event", "Video Editing", "Instagram Reel"]
+    },
+    {
+      title: "TheBloop",
+      type: "AI-Running YouTube Channel",
+      status: "Active Channel 🤖",
+      highlight: true,
+      link: "https://www.youtube.com/@HeyBloopp",
+      description: "An AI-running YouTube channel exploring automated workflows, creative storytelling, and experimental digital media.",
+      tags: ["YouTube", "AI", "Content Creation"]
+    },
+    {
       title: "ARM Cinematic Edit",
       type: "Cinematic Edit",
       status: "Notable Work ⭐",
@@ -123,24 +141,23 @@ export function CreativeUniverse() {
             <div>
               <div className="flex items-center gap-4 mb-4">
                 <h2 className="text-3xl md:text-5xl font-display font-bold text-white">
-                  03. <span className="text-secondary glow-text-purple font-light">Creative</span>
+                  04. <span className="text-secondary glow-text-purple font-light">Creative</span>
                 </h2>
               </div>
               <p className="text-muted-foreground font-light text-lg">
                 Where art meets physics — design, motion, and web engineering
               </p>
             </div>
-            
+
             <div className="flex flex-wrap gap-2 bg-white/5 p-1 rounded-lg backdrop-blur-sm self-start">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${
-                    activeTab === tab.id 
-                      ? 'bg-secondary/20 text-secondary border border-secondary/30' 
-                      : 'text-muted-foreground hover:text-white hover:bg-white/5'
-                  }`}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${activeTab === tab.id
+                    ? 'bg-secondary/20 text-secondary border border-secondary/30'
+                    : 'text-muted-foreground hover:text-white hover:bg-white/5'
+                    }`}
                 >
                   <tab.icon size={16} />
                   <span className="hidden sm:inline">{tab.label}</span>
@@ -161,13 +178,13 @@ export function CreativeUniverse() {
               >
                 {/* @ts-ignore - dynamic key access */}
                 {content[activeTab].map((item, index) => {
-                  
+
                   // Special Card: Rendering Teaser
                   if (item.isTeaser) {
                     return (
                       <div key={index} className="glass-card p-8 rounded-2xl flex flex-col justify-center items-center text-center border-dashed border-white/20">
                         <div className="w-full max-w-[200px] h-2 bg-white/10 rounded-full mb-6 overflow-hidden relative">
-                          <motion.div 
+                          <motion.div
                             className="absolute top-0 left-0 h-full bg-primary"
                             animate={{ width: ["0%", "94%"] }}
                             transition={{ duration: 2, ease: "easeOut" }}
@@ -225,7 +242,7 @@ export function CreativeUniverse() {
                           {item.iconMode}
                         </div>
                       )}
-                      
+
                       <div className="mb-4">
                         <div className="flex justify-between items-start mb-2">
                           <span className={`text-xs font-mono ${accentColor}`}>{item.type}</span>
@@ -242,11 +259,11 @@ export function CreativeUniverse() {
                           )}
                         </h3>
                       </div>
-                      
+
                       <p className="text-sm text-muted-foreground font-light leading-relaxed mb-6 flex-grow">
                         {item.description}
                       </p>
-                      
+
                       <div className="mt-auto space-y-4">
                         {item.tools && (
                           <div className="text-xs font-mono text-muted-foreground">
@@ -296,7 +313,7 @@ export function CreativeUniverse() {
               </motion.div>
             </AnimatePresence>
           </div>
-          
+
           <div className="mt-12 text-center text-sm font-mono text-muted-foreground">
             <span className="text-white/20">///</span> This section grows as the work does. Check back. <span className="text-white/20">///</span>
           </div>
